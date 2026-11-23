@@ -1,0 +1,5 @@
+# Layerix Technology
+User-agent: *
+Allow: /
+
+Sitemap: https://layerixtech.github.io/sitemap.xml
