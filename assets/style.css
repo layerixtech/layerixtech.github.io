@@ -311,7 +311,7 @@ strong { font-weight: 700; }
 .layers-visual { position: relative; aspect-ratio: 1 / 0.92; width: 100%; max-width: 540px; margin-inline: auto; }
 .layers-visual svg { width: 100%; height: 100%; overflow: visible; }
 .layers-visual .plate { transition: transform 600ms var(--ease); }
-.layers-visual:hover .plate-1 { transform: translateY(-8px); }
+.layers-visual:hover .plate-1 { transform: translateY(-10px); }
 .layers-visual:hover .plate-3 { transform: translateY(8px); }
 .layer-tag {
   position: absolute; display: inline-flex; align-items: center; gap: var(--s-2);
@@ -321,10 +321,19 @@ strong { font-weight: 700; }
 .layer-tag .dot { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--teal-50); color: var(--teal-700); }
 .layer-tag .dot svg { width: 14px; height: 14px; }
 .layer-tag .dot img { width: 18px; height: 18px; object-fit: contain; }
-.tag-1 { right: -2%; top: 12%; }
-.tag-2 { left: -3%; top: 33%; }
-.tag-3 { right: -3%; top: 52%; }
-.tag-4 { left: 0; top: 72%; }
+/* Three layers, as in the Layerix logo: Design (apps), Create (products), Innovate (education) */
+.tag-1 { right: -4%; top: 14%; }
+.tag-2 { left: -4%; top: 22%; }
+.tag-3 { right: -5%; top: 41%; }
+.tag-4 { left: -2%; top: 49%; }
+.tag-5 { right: -2%; top: 68%; }
+.layer-tag .dot--fitsora { background: var(--lime-50); }
+.layer-label {
+  position: absolute; left: 50%; translate: -50% 0; font-family: var(--font-display); font-weight: 750;
+  font-size: var(--fs-xs); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.92);
+  text-shadow: 0 1px 2px rgba(7,26,48,.35); pointer-events: none;
+}
+.label-1 { top: 25.5%; } .label-2 { top: 43.8%; } .label-3 { top: 62%; }
 .head-note { max-width: 44ch; }
 
 /* Inner-page hero */
@@ -841,3 +850,107 @@ a.feature:hover .text-link { color: var(--teal-700); }
 .legal-nav a[aria-current="page"] { background: var(--navy); border-color: var(--navy); color: var(--white); }
 /* Items awaiting confirmation: fill each one in, then this highlight has nothing left to show. */
 .ph { background: #fff1a8; color: #5a4300; padding: 0 .25em; border-radius: 4px; font-weight: 600; }
+
+/* Five brand cards: the odd last card spans the row */
+.grid-2 > .brand-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.grid-2 > .brand-card:last-child:nth-child(odd) .media { aspect-ratio: 32 / 9; }
+.grid-2 > .brand-card:last-child:nth-child(odd) .media > img { object-fit: contain; }
+.media-badge { position: absolute; top: 14px; left: 14px; z-index: 1; }
+
+/* Fitsora spotlight */
+.fitsora-spot { background: radial-gradient(90% 120% at 85% 20%, #eef8e6 0%, #e7f9f6 45%, var(--white) 100%); border-top: 1px solid var(--border); }
+.fitsora-spot .eyebrow { display: flex; align-items: center; gap: var(--s-3); }
+.accent-lime { color: var(--lime-700); }
+.fitsora-spot .check-list li strong { color: var(--navy); }
+.fitsora-legal { font-size: var(--fs-sm); color: var(--text-muted); }
+.fitsora-legal .text-link { font-size: var(--fs-sm); }
+.fitsora-phones { position: relative; aspect-ratio: 1 / 1; width: 100%; max-width: 520px; margin-inline: auto; }
+.fitsora-phones .phone { position: absolute; width: 40%; border-radius: 22px; border: 6px solid var(--charcoal); box-shadow: var(--shadow-lg); background: var(--white); transition: transform 600ms var(--ease); }
+.fitsora-phones .phone--front { left: 30%; top: 4%; z-index: 2; }
+.fitsora-phones .phone--back-left { left: 2%; top: 14%; transform: rotate(-8deg); opacity: .96; }
+.fitsora-phones .phone--back-right { right: 2%; top: 14%; transform: rotate(8deg); opacity: .96; }
+.fitsora-phones:hover .phone--back-left { transform: rotate(-11deg) translateX(-6px); }
+.fitsora-phones:hover .phone--back-right { transform: rotate(11deg) translateX(6px); }
+.fitsora-mark { position: absolute; right: 4%; bottom: 2%; width: 22%; z-index: 3; filter: drop-shadow(0 10px 20px rgba(11,35,64,.18)); }
+@media (max-width: 767px) {
+  .grid-2 > .brand-card:last-child:nth-child(odd) .media { aspect-ratio: 16 / 9; }
+  .tag-1, .tag-3, .tag-5 { right: 0; } .tag-2, .tag-4 { left: 0; }
+  .layer-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .fitsora-phones .phone { transition: none; } }
+
+/* Layerix 3D slideshow (two photos and a video) */
+.media--slides { background: radial-gradient(120% 120% at 30% 20%, #ffffff 0%, #eef3f6 60%, #e3ebef 100%); }
+.media--slides .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 600ms var(--ease), visibility 0s linear 600ms; display: grid; place-items: center; }
+.media--slides .slide.is-active { opacity: 1; visibility: visible; transition: opacity 600ms var(--ease); }
+.brand-card .media--slides .slide > img, .media--slides .slide > video { width: 100%; height: 100%; object-fit: contain; transform: none; }
+.media--slides .slide--video { background: #0b2340; }
+.slide-btn {
+  position: absolute; top: 50%; translate: 0 -50%; z-index: 2; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(255,255,255,.92); color: var(--navy); border: 1px solid var(--border);
+  box-shadow: var(--shadow-md); cursor: pointer; opacity: 0; transition: opacity 200ms var(--ease);
+}
+.slide-btn svg { width: 18px; height: 18px; }
+.slide-btn--prev { left: 12px; } .slide-btn--next { right: 12px; }
+.media--slides:hover .slide-btn, .media--slides:focus-within .slide-btn { opacity: 1; }
+.slide-dots { position: absolute; bottom: 12px; left: 50%; translate: -50% 0; z-index: 2; display: flex; gap: 8px; padding: 6px 10px; border-radius: 999px; background: rgba(11,35,64,.35); }
+.slide-dots button { width: 8px; height: 8px; border-radius: 50%; border: 0; padding: 0; background: rgba(255,255,255,.55); cursor: pointer; transition: width 200ms var(--ease), background 200ms; }
+.slide-dots button[aria-current="true"] { width: 22px; border-radius: 999px; background: #fff; }
+@media (hover: none) { .slide-btn { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .media--slides .slide { transition: none; } }
+
+/* Layerix 3D — custom NFC key tags page */
+.nfc-hero { background: radial-gradient(80% 90% at 85% 30%, #e7f9f6 0%, #eef8e6 40%, transparent 75%); }
+.nfc-hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--s-16); align-items: center; }
+.tap-chips { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-6) 0 var(--s-8); padding: 0; }
+.tap-chips li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 10px; border-radius: 999px; background: var(--white); border: 1px solid var(--border); font-size: var(--fs-sm); font-weight: 650; color: var(--navy); box-shadow: var(--shadow-xs); }
+.tap-dot { width: 10px; height: 10px; border-radius: 50%; }
+.tap-dot--insta { background: linear-gradient(135deg, #f9a03f, #e1306c 55%, #833ab4); }
+.tap-dot--yt { background: #ff0000; }
+.tap-dot--contact { background: var(--teal); }
+.tap-dot--web { background: #2f7ae5; }
+.tap-dot--wa { background: #25d366; }
+.tap-dot--review { background: #fbbc05; }
+
+/* 9:16 video in a phone frame */
+.nfc-video-wrap { position: relative; display: grid; place-items: center; padding-block: var(--s-6); }
+.nfc-video-wrap::before { content: ""; position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(19,205,187,.22), rgba(101,201,39,.12) 55%, transparent 70%); z-index: 0; }
+.nfc-phone { position: relative; z-index: 1; width: min(100%, 340px); border-radius: 34px; padding: 10px; background: var(--charcoal); box-shadow: 0 30px 70px rgba(11,35,64,.28), inset 0 0 0 2px #3a444a; }
+.nfc-video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 26px; background: #0b2340; }
+.nfc-sound { position: absolute; right: 22px; bottom: 22px; width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center; background: rgba(255,255,255,.9); color: var(--navy); cursor: pointer; box-shadow: var(--shadow-md); }
+.nfc-sound svg { width: 20px; height: 20px; }
+.nfc-sound .i-on { display: none; }
+.nfc-sound[aria-pressed="true"] .i-on { display: block; }
+.nfc-sound[aria-pressed="true"] .i-off { display: none; }
+.nfc-float { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: var(--white); border: 1px solid var(--border); box-shadow: var(--shadow-md); font-size: var(--fs-sm); font-weight: 700; color: var(--navy); white-space: nowrap; }
+.nfc-float--1 { left: 0; top: 18%; }
+.nfc-float--2 { right: 0; bottom: 16%; color: var(--teal-700); }
+.nfc-waves { width: 18px; height: 18px; border-radius: 50%; border: 3px solid transparent; border-right-color: var(--teal); box-shadow: 4px 0 0 -1px var(--white), 6px 0 0 0 var(--lime); }
+
+.icon-box--insta { background: #fdeef4; color: #c13584; }
+.icon-box--yt { background: #ffecec; color: #d40000; }
+
+/* Gallery of the two photos */
+.nfc-gallery { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: var(--s-4); align-items: end; }
+.nfc-shot { margin: 0; border-radius: var(--r-xl); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-md); background: var(--white); }
+.nfc-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nfc-shot--square { aspect-ratio: 1; }
+.nfc-shot--tall { aspect-ratio: 9 / 16; }
+
+/* FAQ */
+.faq { display: grid; gap: var(--s-3); }
+.faq details { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--s-4) var(--s-5); }
+.faq summary { cursor: pointer; font-weight: 650; color: var(--navy); list-style: none; display: flex; justify-content: space-between; gap: var(--s-4); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 1.25rem; line-height: 1; color: var(--teal-700); transition: transform 200ms var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin-top: var(--s-3); color: var(--text-muted); }
+
+@media (max-width: 1023px) {
+  .nfc-hero-grid { grid-template-columns: 1fr; gap: var(--s-12); }
+  .nfc-phone { width: min(100%, 300px); }
+}
+@media (max-width: 767px) {
+  .nfc-gallery { grid-template-columns: 1fr 0.6fr; }
+  .nfc-float--1 { top: 6%; } .nfc-float--2 { bottom: 6%; }
+}

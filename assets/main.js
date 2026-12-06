@@ -245,3 +245,69 @@
     initTopics();
   });
 })();
+
+/* Slideshow: photos advance every 4 s, the video plays through once, then the next slide. */
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-slideshow]').forEach(function (box) {
+    const slides = Array.from(box.querySelectorAll('.slide'));
+    const dots = Array.from(box.querySelectorAll('.slide-dots button'));
+    if (slides.length < 2) return;
+    let i = 0, timer = null, hovering = false, visible = false;
+    function clear() { if (timer) { clearTimeout(timer); timer = null; } }
+    function schedule() {
+      clear();
+      if (reduce || hovering || !visible) return;
+      const v = slides[i].querySelector('video');
+      if (v) {
+        v.currentTime = 0;
+        const p = v.play(); if (p && p.catch) p.catch(function () { timer = setTimeout(next, 4000); });
+      } else {
+        timer = setTimeout(next, 4000);
+      }
+    }
+    function show(n) {
+      const old = slides[i].querySelector('video'); if (old) old.pause();
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function (s, k) { s.classList.toggle('is-active', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+      dots.forEach(function (d, k) { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+      schedule();
+    }
+    function next() { show(i + 1); }
+    slides.forEach(function (s) { const v = s.querySelector('video'); if (v) v.addEventListener('ended', function () { if (!hovering) next(); }); });
+    function stop(e) { e.preventDefault(); e.stopPropagation(); }
+    const prev = box.querySelector('.slide-btn--prev'), nxt = box.querySelector('.slide-btn--next');
+    if (prev) prev.addEventListener('click', function (e) { stop(e); show(i - 1); });
+    if (nxt) nxt.addEventListener('click', function (e) { stop(e); show(i + 1); });
+    dots.forEach(function (d, k) { d.addEventListener('click', function (e) { stop(e); show(k); }); });
+    box.addEventListener('mouseenter', function () { hovering = true; clear(); });
+    box.addEventListener('mouseleave', function () { hovering = false; schedule(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (visible) schedule(); else { clear(); const v = slides[i].querySelector('video'); if (v) v.pause(); }
+      }, { threshold: 0.3 }).observe(box);
+    } else { visible = true; }
+    show(0);
+  });
+})();
+
+/* NFC page: sound toggle for the muted autoplay video; pause when off screen. */
+(function () {
+  const v = document.querySelector('.nfc-video');
+  if (!v) return;
+  const btn = document.querySelector('.nfc-sound');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); v.setAttribute('controls', ''); }
+  if (btn) btn.addEventListener('click', function () {
+    v.muted = !v.muted;
+    if (!v.muted) { const p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    btn.setAttribute('aria-pressed', String(!v.muted));
+    btn.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { if (v.hasAttribute('autoplay')) { const p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+      else v.pause();
+    }, { threshold: 0.25 }).observe(v);
+  }
+})();
